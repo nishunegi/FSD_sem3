@@ -2,47 +2,66 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Quiz Questions</title>
+    <title>Quiz Submitted</title>
+
     <style>
         body {
             font-family: 'Times New Roman', Times, serif;
             background-color: rgb(250, 244, 239);
             margin: 0;
-            padding: 0;
+            height: 100vh;
             display: flex;
-            flex-direction: column;
+            justify-content: center;
             align-items: center;
         }
 
-        h2 {
-            color: rgb(120, 80, 80);
-            margin-top: 60px;
-            font-size: 32px;
+        #ques {
+            width: 450px;
+            min-height: 280px;
+            background-color: rgb(247, 239, 230);
+            border-radius: 20px;
+            border: 4px solid rgb(236, 209, 213);
+            padding: 35px;
+            box-shadow: 0 10px 25px rgba(120, 80, 80, 0.15);
+            text-align: center;
         }
 
-        #ques {
-            width: 400px;
-            min-height: 200px;
-            background-color: rgb(247, 239, 230);
-            border-radius: 15px;
-            border: 4px solid rgb(236, 209, 213);
-            padding: 25px;
-            box-shadow: 0 5px 15px rgba(120, 80, 80, 0.15);
+
+        h2 {
+            color: rgb(120, 80, 80);
+            font-size: 32px;
+            margin: 10px 0;
         }
-        #last{
-            font-size: 35px;
+
+        #last {
+            font-size: 27px;
             color: rgb(95, 14, 27);
+            line-height: 1.5;
+            margin: 15px 0 25px;
+        }
+
+        #msg {
+            font-size: 18px;
+            color: rgb(120, 80, 80);
         }
     </style>
 </head>
+
 <body>
 
-    <h2>Quiz</h2>
     <div id="ques">
-    <p id="last">Quiz Submitted <br>
-        Successfully!</p>
-</div>
-    
+
+        <h2>Quiz Completed!</h2>
+
+        <p id="last">
+            Quiz Submitted<br>
+            Successfully!
+        </p>
+
+        <p id="msg">Thank you for completing the quiz.</p>
+
+    </div>
 
 </body>
 </html>
+

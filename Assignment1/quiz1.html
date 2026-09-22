@@ -5,133 +5,8 @@
     <meta charset="UTF-8">
     <title>Quiz Questions</title>
 
-    <style>
-        body {
-            font-family: 'Times New Roman', Times, serif;
-            background-color: rgb(250, 244, 239);
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        h2 {
-            color: rgb(120, 80, 80);
-            margin-top: 60px;
-            font-size: 32px;
-        }
-
-        #ques {
-            width: 400px;
-            min-height: 200px;
-            background-color: rgb(247, 239, 230);
-            border-radius: 15px;
-            border: 4px solid rgb(236, 209, 213);
-            padding: 25px;
-            box-shadow: 0 5px 15px rgba(120, 80, 80, 0.15);
-        }
-
-        #ques p {
-            font-size: 20px;
-            color: rgb(80, 60, 60);
-            margin-bottom: 20px;
-        }
-
-        .option {
-            background-color: white;
-            border: 2px solid rgb(236, 209, 213);
-            border-radius: 8px;
-            padding: 12px;
-            margin: 10px 0;
-            cursor: pointer;
-        }
-
-        .option:hover {
-            background-color: rgb(250, 235, 238);
-        }
-
-        .selected {
-            border: 2px solid rgb(120, 80, 80);
-        }
-
-        .correct {
-            background-color: lightgreen;
-        }
-
-        .wrong {
-            background-color: lightcoral;
-        }
-
-        #button {
-            background-color: rgb(236, 184, 194);
-            color: rgb(80, 50, 50);
-            border: none;
-            border-radius: 8px;
-            width: 80px;
-            height: 35px;
-            margin-top: 25px;
-            float: right;
-            cursor: pointer;
-            font-family: 'Times New Roman', Times, serif;
-            font-size: 16px;
-        }
-
-        #button:hover {
-            background-color: rgb(220, 160, 175);
-        }
-    </style>
-
-    <script>
-
-        let selected = "";
-        let answerShown = false;
-
-        function selectOption(option) {
-
-            if (answerShown == true) {
-                return;
-            }
-
-            selected = option;
-
-            document.getElementById("a").classList.remove("selected");
-            document.getElementById("b").classList.remove("selected");
-            document.getElementById("c").classList.remove("selected");
-
-            document.getElementById(option).classList.add("selected");
-        }
-
-        function checkAnswer() {
-
-            if (selected == "") {
-                alert("Please select an answer");
-                return;
-            }
-
-            if (answerShown == false) {
-
-                if (selected == "a") {
-                    document.getElementById("a").classList.add("correct");
-                }
-
-                else {
-                    document.getElementById(selected).classList.add("wrong");
-                    document.getElementById("a").classList.add("correct");
-                }
-
-                answerShown = true;
-                document.getElementById("button").innerHTML = "Next";
-
-            }
-
-            else {
-                window.location.href = "quiz2.html";
-            }
-        }
-
-    </script>
-
+    <link rel="stylesheet" href="quizstyle.css">
+    <script src="2quiz.js"></script>
 </head>
 
 <body>
@@ -154,7 +29,9 @@
             Hyper Tool Markup Language
         </div>
 
-        <button id="button" onclick="checkAnswer()">Next</button>
+        <button id="button" onclick="checkAnswer('a', 'quiz2.html')">
+            Next
+        </button>
 
     </div>
 
