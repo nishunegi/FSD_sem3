@@ -1,4 +1,4 @@
 function openQuiz(event) {
     event.preventDefault();
-    window.location.href = "4quiz1.html";
+    window.location.href = "quiz1.html";
 }

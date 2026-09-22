@@ -38,8 +38,29 @@
             margin-bottom: 20px;
         }
 
-        #ques input {
-            margin: 8px;
+        .option {
+            background-color: white;
+            border: 2px solid rgb(236, 209, 213);
+            border-radius: 8px;
+            padding: 12px;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background-color: rgb(250, 235, 238);
+        }
+
+        .selected {
+            border: 2px solid rgb(120, 80, 80);
+        }
+
+        .correct {
+            background-color: lightgreen;
+        }
+
+        .wrong {
+            background-color: lightcoral;
         }
 
         #button {
@@ -62,10 +83,55 @@
     </style>
 
     <script>
-        function openQuiz(event) {
-            window.location.href = "quiz2.html";
+
+        let selected = "";
+        let answerShown = false;
+
+        function selectOption(option) {
+
+            if (answerShown == true) {
+                return;
+            }
+
+            selected = option;
+
+            document.getElementById("a").classList.remove("selected");
+            document.getElementById("b").classList.remove("selected");
+            document.getElementById("c").classList.remove("selected");
+
+            document.getElementById(option).classList.add("selected");
         }
+
+        function checkAnswer() {
+
+            if (selected == "") {
+                alert("Please select an answer");
+                return;
+            }
+
+            if (answerShown == false) {
+
+                if (selected == "a") {
+                    document.getElementById("a").classList.add("correct");
+                }
+
+                else {
+                    document.getElementById(selected).classList.add("wrong");
+                    document.getElementById("a").classList.add("correct");
+                }
+
+                answerShown = true;
+                document.getElementById("button").innerHTML = "Next";
+
+            }
+
+            else {
+                window.location.href = "quiz2.html";
+            }
+        }
+
     </script>
+
 </head>
 
 <body>
@@ -76,15 +142,22 @@
 
         <p>1. What is HTML?</p>
 
-        <input type="radio" name="q1"> Hyper Text Markup Language<br>
-        <input type="radio" name="q1"> High Text Machine Language<br>
-        <input type="radio" name="q1"> Hyper Tool Markup Language<br>
+        <div class="option" id="a" onclick="selectOption('a')">
+            Hyper Text Markup Language
+        </div>
 
-        <button type="submit" id="button" onclick="openQuiz(event)">Next</button>
+        <div class="option" id="b" onclick="selectOption('b')">
+            High Text Machine Language
+        </div>
+
+        <div class="option" id="c" onclick="selectOption('c')">
+            Hyper Tool Markup Language
+        </div>
+
+        <button id="button" onclick="checkAnswer()">Next</button>
 
     </div>
 
 </body>
 
 </html>
-```
