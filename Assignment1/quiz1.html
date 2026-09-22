@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Questions</title>
+
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: rgb(250, 244, 239);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h2 {
+            color: rgb(120, 80, 80);
+            margin-top: 60px;
+            font-size: 32px;
+        }
+
+        #ques {
+            width: 400px;
+            min-height: 200px;
+            background-color: rgb(247, 239, 230);
+            border-radius: 15px;
+            border: 4px solid rgb(236, 209, 213);
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(120, 80, 80, 0.15);
+        }
+
+        #ques p {
+            font-size: 20px;
+            color: rgb(80, 60, 60);
+            margin-bottom: 20px;
+        }
+
+        #ques input {
+            margin: 8px;
+        }
+
+        #button {
+            background-color: rgb(236, 184, 194);
+            color: rgb(80, 50, 50);
+            border: none;
+            border-radius: 8px;
+            width: 80px;
+            height: 35px;
+            margin-top: 25px;
+            float: right;
+            cursor: pointer;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 16px;
+        }
+
+        #button:hover {
+            background-color: rgb(220, 160, 175);
+        }
+    </style>
+
+    <script>
+        function openQuiz(event) {
+            window.location.href = "quiz2.html";
+        }
+    </script>
+</head>
+
+<body>
+
+    <h2>Quiz</h2>
+
+    <div id="ques">
+
+        <p>1. What is HTML?</p>
+
+        <input type="radio" name="q1"> Hyper Text Markup Language<br>
+        <input type="radio" name="q1"> High Text Machine Language<br>
+        <input type="radio" name="q1"> Hyper Tool Markup Language<br>
+
+        <button type="submit" id="button" onclick="openQuiz(event)">Next</button>
+
+    </div>
+
+</body>
+
+</html>
+```
